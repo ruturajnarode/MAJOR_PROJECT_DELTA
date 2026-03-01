@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust | Sign Up</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="create-page">
+  <%- include('../includes/navbar') %>
+  <main class="create-container">
+    <section class="create-card">
+      <h1 class="create-title">Create Account</h1>
+      <p class="create-subtitle">Join Wanderlust and start hosting or booking in minutes.</p>
+      <form action="/signup" method="POST" class="create-form needs-validation" novalidate>
+        <div class="create-field">
+          <label for="firstName" class="create-label">First Name</label>
+          <input type="text" id="firstName" name="firstName" class="create-input form-control" required>
+          <div class="invalid-feedback">First name is required.</div>
+        </div>
+
+        <div class="create-field">
+          <label for="lastName" class="create-label">Last Name</label>
+          <input type="text" id="lastName" name="lastName" class="create-input form-control" required>
+          <div class="invalid-feedback">Last name is required.</div>
+        </div>
+
+        <div class="create-field">
+          <label for="username" class="create-label">Username</label>
+          <input type="text" id="username" name="username" class="create-input form-control" required>
+          <div class="invalid-feedback">Username is required.</div>
+        </div>
+
+        <div class="create-field">
+          <label for="email" class="create-label">Email</label>
+          <input type="email" id="email" name="email" class="create-input form-control" required>
+          <div class="invalid-feedback">Valid email is required.</div>
+        </div>
+
+        <div class="create-field">
+          <label for="password" class="create-label">Password</label>
+          <input type="password" id="password" name="password" class="create-input form-control" minlength="6" required>
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        </div>
+
+        <button type="submit" class="create-btn-primary">Create Account</button>
+      </form>
+      <p class="auth-link">Already have an account? <a href="/login">Log in</a></p>
+    </section>
+  </main>
+  <%- include('../includes/footer') %>
+  <script>
+    (() => {
+      const form = document.querySelector('.needs-validation');
+      if (!form) return;
+      form.addEventListener('submit', (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    })();
+  </script>
+</body>
+</html>

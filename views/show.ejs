@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Listing Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.12.0/mapbox-gl.css" rel="stylesheet">
+</head>
+<body class="show-page">
+    <%- include('includes/navbar') %>
+    <main class="show-container">
+      <article class="show-card">
+        <% if (listing.image && listing.image.url) { %>
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="show-image">
+        <% } %>
+
+        <div class="show-content">
+          <p class="show-eyebrow">Listing details</p>
+          <h1 class="show-title"><%= listing.title %></h1>
+          <p class="show-subtitle"><%= listing.location %>, <%= listing.country %></p>
+          <% if (listing.reviews && listing.reviews.length > 0) { %>
+            <% const totalRating = listing.reviews.reduce((sum, review) => sum + review.rating, 0); %>
+            <% const averageRating = totalRating / listing.reviews.length; %>
+            <% const roundedStars = Math.round(averageRating); %>
+            <p class="show-rating" aria-label="Average rating <%= averageRating.toFixed(1) %> out of 5">
+              <%= '★'.repeat(roundedStars) + '☆'.repeat(5 - roundedStars) %>
+              (<%= listing.reviews.length %>)
+            </p>
+          <% } %>
+          <p class="show-description"><%= listing.description %></p>
+          <p class="show-meta"><strong>Price:</strong> $<%= listing.price %></p>
+          <p class="show-meta"><strong>Category:</strong> <%= listing.category ? listing.category.charAt(0).toUpperCase() + listing.category.slice(1) : 'N/A' %></p>
+          <p class="show-meta"><strong>Capacity:</strong> <%= listing.capacity || 1 %> guests</p>
+          <p class="show-meta"><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
+          <section class="show-map-section">
+            <h2 class="show-map-title">Location on map</h2>
+            <div
+              id="listing-map"
+              class="show-map"
+              data-map-token="<%= mapToken || '' %>"
+              data-location="<%= listing.location %>"
+              data-country="<%= listing.country %>"
+              data-lng="<%= listing.geometry && listing.geometry.coordinates && listing.geometry.coordinates[0] ? listing.geometry.coordinates[0] : '' %>"
+              data-lat="<%= listing.geometry && listing.geometry.coordinates && listing.geometry.coordinates[1] ? listing.geometry.coordinates[1] : '' %>"
+            ></div>
+          </section>
+          <% if (listing.owner && listing.owner.username) { %>
+            <p class="show-meta"><strong>Owner:</strong> <%= listing.owner.username %></p>
+          <% } %>
+          <div class="show-actions">
+            <% if (currUser && listing.owner && listing.owner._id.toString() === currUser._id.toString()) { %>
+              <a href="/listings/<%= listing._id %>/edit" class="show-btn-primary">Edit Listing</a>
+            <% } %>
+            <a href="/listings" class="show-btn-secondary">Back to Listings</a>
+          </div>
+        </div>
+      </article>
+
+      <section class="reviews-section">
+        <h2 class="reviews-title">Add a Review</h2>
+        <% if (currUser) { %>
+          <form action="/listings/<%= listing._id %>/reviews" method="POST" class="review-form needs-validation" novalidate>
+            <div class="review-field">
+              <label class="create-label">Rating</label>
+              <div class="rating-stars" role="radiogroup" aria-label="Review rating">
+                <input id="star5" type="radio" name="review[rating]" value="5" required>
+                <label for="star5" title="5 stars">★</label>
+                <input id="star4" type="radio" name="review[rating]" value="4">
+                <label for="star4" title="4 stars">★</label>
+                <input id="star3" type="radio" name="review[rating]" value="3">
+                <label for="star3" title="3 stars">★</label>
+                <input id="star2" type="radio" name="review[rating]" value="2">
+                <label for="star2" title="2 stars">★</label>
+                <input id="star1" type="radio" name="review[rating]" value="1">
+                <label for="star1" title="1 star">★</label>
+              </div>
+              <div class="invalid-feedback review-rating-feedback">Please select a rating between 1 and 5.</div>
+            </div>
+
+            <div class="review-field">
+              <label for="comment" class="create-label">Comment</label>
+              <textarea id="comment" name="review[comment]" class="create-input create-textarea form-control" required></textarea>
+              <div class="invalid-feedback">Comment is required.</div>
+            </div>
+
+            <button type="submit" class="create-btn-primary">Submit review</button>
+          </form>
+        <% } else { %>
+          <p class="review-login-hint">Please <a href="/login?redirect=<%= encodeURIComponent(`/listings/${listing._id}`) %>">log in</a> to add a review.</p>
+        <% } %>
+
+        <% if (listing.reviews && listing.reviews.length > 0) { %>
+          <h3 class="reviews-subtitle">Reviews</h3>
+          <div class="reviews-grid">
+            <% listing.reviews.forEach((review) => { %>
+              <article class="review-card">
+                <p class="review-stars"><%= '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating) %></p>
+                <p class="review-comment"><%= review.comment %></p>
+                <p class="review-date">Created at: <%= new Date(review.createdAt).toLocaleDateString() %></p>
+                <% if (currUser && review.author && review.author.toString() === currUser._id.toString()) { %>
+                  <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                    <button type="submit" class="review-delete-btn">Delete Review</button>
+                  </form>
+                <% } %>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+    <%- include('includes/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.12.0/mapbox-gl.js"></script>
+    <script src="/map.js"></script>
+    <script>
+      (() => {
+        const form = document.querySelector('.review-form.needs-validation');
+        if (!form) {
+          return;
+        }
+
+        form.addEventListener('submit', (event) => {
+          const selectedRating = form.querySelector('input[name="review[rating]"]:checked');
+
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+
+          const ratingFeedback = form.querySelector('.review-rating-feedback');
+          if (!selectedRating) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (ratingFeedback) {
+              ratingFeedback.style.display = 'block';
+            }
+          } else if (ratingFeedback) {
+            ratingFeedback.style.display = 'none';
+          }
+
+          form.classList.add('was-validated');
+        }, false);
+      })();
+    </script>
+</body>
+</html>

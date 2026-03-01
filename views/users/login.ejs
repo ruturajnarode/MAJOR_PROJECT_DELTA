@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust | Log In</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="create-page">
+  <%- include('../includes/navbar') %>
+  <main class="create-container">
+    <section class="create-card">
+      <h1 class="create-title">Log In</h1>
+      <p class="create-subtitle">Welcome back. Continue to your Wanderlust account.</p>
+      <form action="/login" method="POST" class="create-form needs-validation" novalidate>
+        <div class="create-field">
+          <label for="username" class="create-label">Username</label>
+          <input type="text" id="username" name="username" class="create-input form-control" required>
+          <div class="invalid-feedback">Username is required.</div>
+        </div>
+
+        <div class="create-field">
+          <label for="password" class="create-label">Password</label>
+          <input type="password" id="password" name="password" class="create-input form-control" required>
+          <div class="invalid-feedback">Password is required.</div>
+        </div>
+
+        <button type="submit" class="create-btn-primary">Log In</button>
+      </form>
+      <p class="auth-link">New here? <a href="/signup">Create an account</a></p>
+    </section>
+  </main>
+  <%- include('../includes/footer') %>
+  <script>
+    (() => {
+      const form = document.querySelector('.needs-validation');
+      if (!form) return;
+      form.addEventListener('submit', (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    })();
+  </script>
+</body>
+</html>

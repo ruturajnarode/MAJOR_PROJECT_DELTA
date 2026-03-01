@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Stays</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="listings-page">
+    <%- include('includes/navbar') %>
+    <main class="listings-container">
+    <section class="listings-hero">
+        <h1 class="listings-title">Find your next stay</h1>
+        <p class="listings-subtitle">Unique homes, curated for every kind of trip.</p>
+    </section>
+
+    <form action="/listings" method="GET" class="listings-filters">
+        <div class="filter-row">
+            <input type="search" name="q" class="filter-input" placeholder="Search by listing name" value="<%= filters?.q || '' %>">
+            <input type="text" name="location" class="filter-input" placeholder="Location" value="<%= filters?.location || '' %>">
+            <input type="number" name="capacity" class="filter-input" min="1" step="1" placeholder="Guests" value="<%= filters?.capacity || '' %>">
+            <select name="category" class="filter-input">
+                <option value="">All categories</option>
+                <option value="beach" <%= filters?.category === 'beach' ? 'selected' : '' %>>Beach</option>
+                <option value="mountain" <%= filters?.category === 'mountain' ? 'selected' : '' %>>Mountain</option>
+                <option value="desert" <%= filters?.category === 'desert' ? 'selected' : '' %>>Desert</option>
+            </select>
+            <input type="number" name="minPrice" class="filter-input" min="1" step="1" placeholder="Min price" value="<%= filters?.minPrice || '' %>">
+            <input type="number" name="maxPrice" class="filter-input" min="1" step="1" placeholder="Max price" value="<%= filters?.maxPrice || '' %>">
+            <button type="submit" class="filter-btn-primary">Search</button>
+            <a href="/listings" class="filter-btn-secondary">Reset</a>
+        </div>
+    </form>
+
+    <% if (listings && listings.length > 0) { %>
+        <ul class="listings-grid">
+            <% listings.forEach(listing => { %>
+                <li class="listing-card">
+                    <% if (listing.image && listing.image.url) { %>
+                        <a href="/listings/<%= listing._id %>" class="listing-image-link">
+                            <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="listing-image">
+                        </a>
+                    <% } %>
+                    <div class="listing-content">
+                        <h2 class="listing-title">
+                            <a href="/listings/<%= listing._id %>"><%= listing.title %></a>
+                        </h2>
+                        <% if (listing.reviews && listing.reviews.length > 0) { %>
+                            <% const totalRating = listing.reviews.reduce((sum, review) => sum + review.rating, 0); %>
+                            <% const averageRating = totalRating / listing.reviews.length; %>
+                            <% const roundedStars = Math.round(averageRating); %>
+                            <p class="listing-rating" aria-label="Average rating <%= averageRating.toFixed(1) %> out of 5">
+                                <%= '★'.repeat(roundedStars) + '☆'.repeat(5 - roundedStars) %>
+                                (<%= listing.reviews.length %>)
+                            </p>
+                        <% } %>
+                        <p class="listing-description"><%= listing.description %></p>
+                        <p class="listing-meta"><strong>Price:</strong> $<%= listing.price %></p>
+                        <p class="listing-meta"><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
+                    </div>
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p class="listings-empty">No stays match your search. <a href="/listings/new">Add a new listing.</a></p>
+    <% } %>
+    </main>
+    <%- include('includes/footer') %>
+</body>
+</html>
+
+

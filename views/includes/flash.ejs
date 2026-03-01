@@ -1,0 +1,15 @@
+<% if (success && success.length > 0) { %>
+  <section class="flash-wrap" aria-live="polite">
+    <% success.forEach((msg) => { %>
+      <div class="flash-alert flash-success" role="alert"><%= msg %></div>
+    <% }) %>
+  </section>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+  <section class="flash-wrap" aria-live="assertive">
+    <% error.forEach((msg) => { %>
+      <div class="flash-alert flash-error" role="alert"><%= msg %></div>
+    <% }) %>
+  </section>
+<% } %>

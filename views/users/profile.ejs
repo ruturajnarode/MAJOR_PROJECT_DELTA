@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - Wanderlust</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="create-page">
+  <%- include('../includes/navbar') %>
+  <main class="profile-container">
+    <section class="profile-hero-card">
+      <div class="profile-avatar">
+        <%= (user.firstName ? user.firstName.charAt(0).toUpperCase() : (user.username ? user.username.charAt(0).toUpperCase() : 'U')) %><%= user.lastName ? user.lastName.charAt(0).toUpperCase() : '' %>
+      </div>
+      <div class="profile-hero-content">
+        <p class="profile-eyebrow">My Account</p>
+        <h1 class="profile-name"><%= user.firstName || '' %> <%= user.lastName || '' %></h1>
+        <p class="profile-username">@<%= user.username %></p>
+        <p class="profile-email"><%= user.email %></p>
+      </div>
+      <div class="profile-hero-actions">
+        <a href="/profile/edit" class="create-btn-primary">Edit Profile</a>
+      </div>
+    </section>
+
+    <section class="profile-info-grid">
+      <article class="profile-info-card">
+        <h2 class="profile-card-title">Personal Information</h2>
+        <p class="show-meta"><strong>First Name:</strong> <%= user.firstName || '-' %></p>
+        <p class="show-meta"><strong>Last Name:</strong> <%= user.lastName || '-' %></p>
+        <p class="show-meta"><strong>Username:</strong> <%= user.username || '-' %></p>
+      </article>
+
+      <article class="profile-info-card">
+        <h2 class="profile-card-title">Contact Details</h2>
+        <p class="show-meta"><strong>Email:</strong> <%= user.email || '-' %></p>
+        <p class="show-meta"><strong>Contact Number:</strong> <%= user.contactNumber || '-' %></p>
+        <p class="show-meta"><strong>Address:</strong> <%= user.address || '-' %></p>
+      </article>
+    </section>
+  </main>
+  <%- include('../includes/footer') %>
+</body>
+</html>

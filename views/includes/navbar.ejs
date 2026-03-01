@@ -1,0 +1,40 @@
+<nav class="custom-navbar">
+  <div class="custom-navbar-inner">
+    <a href="/" class="custom-navbar-brand" aria-label="Go to home">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9 15l2.2-5.2L16 8l-2.8 4.8z"></path>
+      </svg>
+      <span class="custom-navbar-brand-text">wanderlust</span>
+    </a>
+
+    <div class="custom-navbar-auth">
+      <a href="<%= currUser ? '/listings/new' : `/login?redirect=${encodeURIComponent('/listings/new')}` %>" class="nav-auth-link-btn nav-host-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3l8 7v9a2 2 0 0 1-2 2h-4v-6H10v6H6a2 2 0 0 1-2-2v-9z"></path>
+        </svg>
+        <span>Add your Airbnb</span>
+      </a>
+      <% if (currUser) { %>
+        <% const firstInitial = currUser.firstName ? currUser.firstName.charAt(0).toUpperCase() : (currUser.username ? currUser.username.charAt(0).toUpperCase() : 'U'); %>
+        <% const lastInitial = currUser.lastName ? currUser.lastName.charAt(0).toUpperCase() : ''; %>
+        <details class="profile-menu">
+          <summary class="profile-trigger" aria-label="Open profile menu">
+            <span class="profile-initials"><%= firstInitial %><%= lastInitial %></span>
+          </summary>
+          <div class="profile-dropdown">
+            <a href="/profile" class="profile-dropdown-link">Show My Profile</a>
+            <form action="/logout" method="POST" class="profile-dropdown-form">
+              <button type="submit" class="profile-dropdown-btn">Logout</button>
+            </form>
+          </div>
+        </details>
+      <% } else { %>
+        <a href="/signup" class="nav-auth-link-btn nav-auth-link-secondary">Sign Up</a>
+        <a href="/login<%= currentUrl && !currentUrl.startsWith('/login') && !currentUrl.startsWith('/signup') ? `?redirect=${encodeURIComponent(currentUrl)}` : '' %>" class="nav-auth-link-btn nav-auth-link-primary">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<%- include('flash') %>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Edit Listing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="edit-page">
+    <%- include('includes/navbar') %>
+    <main class="create-container">
+    <section class="create-card">
+    <h1 class="create-title">Edit Listing</h1>
+    <p class="create-subtitle">Update your listing details and keep your space fresh.</p>
+
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="create-form needs-validation" novalidate>
+        <div class="create-field">
+            <label for="title" class="create-label">Title</label>
+            <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" class="create-input form-control" required>
+            <div class="invalid-feedback">Title is required.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="description" class="create-label">Description</label>
+            <textarea id="description" name="listing[description]" class="create-input create-textarea form-control" required><%= listing.description %></textarea>
+            <div class="invalid-feedback">Description is required.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="price" class="create-label">Price</label>
+            <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" class="create-input form-control" min="1" step="1" required>
+            <div class="invalid-feedback">Price must be greater than 0.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="capacity" class="create-label">Capacity (Guests)</label>
+            <input type="number" id="capacity" name="listing[capacity]" value="<%= listing.capacity || 1 %>" class="create-input form-control" min="1" step="1" required>
+            <div class="invalid-feedback">Capacity must be at least 1.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="category" class="create-label">Category</label>
+            <select id="category" name="listing[category]" class="create-input form-select" required>
+                <option value="" disabled>Select a category</option>
+                <option value="beach" <%= listing.category === 'beach' ? 'selected' : '' %>>Beach</option>
+                <option value="mountain" <%= listing.category === 'mountain' ? 'selected' : '' %>>Mountain</option>
+                <option value="desert" <%= listing.category === 'desert' ? 'selected' : '' %>>Desert</option>
+            </select>
+            <div class="invalid-feedback">Please select a category.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="location" class="create-label">Location</label>
+            <input type="text" id="location" name="listing[location]" value="<%= listing.location %>" class="create-input form-control" required>
+            <div class="invalid-feedback">Location is required.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="country" class="create-label">Country</label>
+            <select id="country" name="listing[country]" class="create-input form-select" required>
+                <option value="" disabled>Select a country</option>
+                <option value="India" <%= listing.country === 'India' ? 'selected' : '' %>>India</option>
+                <option value="United States" <%= listing.country === 'United States' ? 'selected' : '' %>>United States</option>
+                <option value="United Kingdom" <%= listing.country === 'United Kingdom' ? 'selected' : '' %>>United Kingdom</option>
+                <option value="Canada" <%= listing.country === 'Canada' ? 'selected' : '' %>>Canada</option>
+                <option value="Australia" <%= listing.country === 'Australia' ? 'selected' : '' %>>Australia</option>
+            </select>
+            <div class="invalid-feedback">Please select a country.</div>
+        </div>
+
+        <div class="create-field">
+            <label for="image" class="create-label">Image URL</label>
+            <input type="url" id="image" name="listing[image][url]" value="<%= listing.image.url %>" class="create-input form-control">
+        </div>
+
+        <div class="create-field">
+            <label for="listingImage" class="create-label">Or Upload New Image From Device</label>
+            <input type="file" id="listingImage" name="listingImage" class="create-input form-control" accept="image/*">
+        </div>
+
+        <div class="edit-actions">
+            <button type="submit" class="create-btn-primary">Save Changes</button>
+            <button type="submit" class="edit-btn-danger" formaction="/listings/<%= listing._id %>?_method=DELETE" formmethod="POST">Delete Listing</button>
+        </div>
+    </form>
+
+    <div class="create-back-link">
+        <a href="/listings/<%= listing._id %>">Back to listing</a> | <a href="/listings">Back to all listings</a>
+    </div>
+    </section>
+    </main>
+    <%- include('includes/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script>
+        (() => {
+            const form = document.querySelector('.needs-validation');
+            if (!form) {
+                return;
+            }
+
+            form.addEventListener('submit', (event) => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+
+                form.classList.add('was-validated');
+            }, false);
+        })();
+    </script>
+</body>
+</html>
